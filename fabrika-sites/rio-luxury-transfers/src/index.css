@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --gold: 43 80% 46%;
+    --gold-light: 43 55% 54%;
+    --navy: 213 65% 11%;
+    --navy-light: 213 50% 18%;
+    --green-br: 148 60% 27%;
+    --ivory: 40 30% 94%;
+    --white: 0 0% 100%;
+
+    --background: 213 65% 11%;
+    --foreground: 40 30% 94%;
+    --card: 213 50% 14%;
+    --card-foreground: 40 30% 94%;
+    --popover: 213 50% 14%;
+    --popover-foreground: 40 30% 94%;
+    --primary: 43 80% 46%;
+    --primary-foreground: 213 65% 11%;
+    --secondary: 213 50% 18%;
+    --secondary-foreground: 40 30% 94%;
+    --muted: 213 40% 20%;
+    --muted-foreground: 40 20% 70%;
+    --accent: 148 60% 27%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 213 30% 25%;
+    --input: 213 30% 25%;
+    --ring: 43 80% 46%;
+    --radius: 0.75rem;
+
+    --sidebar-background: 213 65% 11%;
+    --sidebar-foreground: 40 30% 94%;
+    --sidebar-primary: 43 80% 46%;
+    --sidebar-primary-foreground: 213 65% 11%;
+    --sidebar-accent: 213 50% 18%;
+    --sidebar-accent-foreground: 40 30% 94%;
+    --sidebar-border: 213 30% 25%;
+    --sidebar-ring: 43 80% 46%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Montserrat', sans-serif;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Bebas Neue', cursive;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-8 py-4 font-semibold transition-all duration-300;
+    background: linear-gradient(135deg, hsl(var(--gold)), hsl(var(--gold-light)));
+    color: hsl(var(--navy));
+    box-shadow: 0 4px 20px hsl(var(--gold) / 0.3);
+  }
+  .btn-gold:hover {
+    box-shadow: 0 6px 30px hsl(var(--gold) / 0.5);
+  }
+
+  .btn-outline-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-8 py-4 font-semibold transition-all duration-300;
+    border: 2px solid hsl(var(--gold));
+    color: hsl(var(--gold));
+  }
+  .btn-outline-gold:hover {
+    background: hsl(var(--gold) / 0.1);
+  }
+
+  .section-title {
+    @apply font-display text-5xl md:text-6xl tracking-wide text-center;
+    color: hsl(var(--gold));
+  }
+
+  .glass-card {
+    background: hsl(var(--navy-light) / 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--gold) / 0.15);
+    @apply rounded-2xl p-6 md:p-8;
+  }
+
+  .noise-bg {
+    position: relative;
+  }
+  .noise-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .sand-texture {
+    position: relative;
+  }
+  .sand-texture::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='sand'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.65' numOctaves='3' seed='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23sand)'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .whatsapp-float {
+    @apply fixed bottom-6 right-6 z-50 flex h-16 w-16 items-center justify-center rounded-full shadow-lg;
+    background: #25D366;
+    animation: whatsapp-pulse 2s infinite;
+  }
+
+  @keyframes whatsapp-pulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+    50% { transform: scale(1.08); box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+  }
+
+  /* ── Flow beam across HowItWorks connecting line ──
+     Line spans exactly from circle-01 center to circle-03 center (set via left-[16.7%] right-[16.7%] in JSX).
+     Beam width = 15% of line. RIGHT EDGE is the "cursor":
+       - right_edge = 0%  at t=0%   → circle 01
+       - right_edge = 50% at t=37.5% → circle 02
+       - right_edge = 100% at t=75% → circle 03
+     Then invisible pause for 25% before looping.
+     Total duration: 4.5s  ── */
+  @keyframes flow-beam {
+    0%   { left: -15%; opacity: 0; }
+    3%   { opacity: 1; }
+    72%  { opacity: 1; }
+    75%  { left: 85%; opacity: 0; }
+    100% { left: -15%; opacity: 0; }
+  }
+
+  .flow-beam {
+    position: absolute;
+    top: -2px;
+    left: -15%;
+    width: 15%;
+    height: 5px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, transparent, hsl(43 80% 72%), hsl(43 80% 50%), transparent);
+    box-shadow: 0 0 12px 3px hsl(43 80% 46% / 0.8);
+    animation: flow-beam 4.5s linear infinite;
+  }
+
+  /* ── Step circles sequential glow ──
+     Each circle glows exactly when beam's right edge passes it.
+     Beam reaches: circle-01 at t=0s, circle-02 at t=1.69s, circle-03 at t=3.375s.
+     step-glow duration = 4.5s → peaks at t = D/2 + delay.
+     d1 = 0 – 2.25 = –2.25s  |  d2 = 1.69 – 2.25 = –0.56s  |  d3 = 3.375 – 2.25 = +1.13s  ── */
+  @keyframes step-glow {
+    0%, 100% { box-shadow: 0 0 30px hsl(43 80% 46% / 0.2); }
+    50%       { box-shadow: 0 0 0 6px hsl(43 80% 46% / 0.15), 0 0 20px hsl(43 80% 65% / 1), 0 0 40px hsl(43 80% 46% / 0.6); }
+  }
+
+  .step-circle-1 { animation: step-glow 4.5s ease-in-out -2.25s infinite; }
+  .step-circle-2 { animation: step-glow 4.5s ease-in-out -0.56s infinite; }
+  .step-circle-3 { animation: step-glow 4.5s ease-in-out  1.13s infinite; }
+
+  /* ── Service card hover ── */
+  .service-card {
+    transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease, border-color 0.35s ease;
+  }
+  .service-card:hover {
+    transform: translateY(-10px);
+    background: hsl(213 50% 14%) !important;
+    border-color: hsl(43 80% 46% / 0.45) !important;
+    box-shadow: 0 28px 56px hsl(213 65% 4% / 0.6), 0 0 24px hsl(43 80% 46% / 0.1);
+  }
+  .service-card:hover .service-icon {
+    transform: scale(1.2) rotate(-6deg);
+    filter: drop-shadow(0 0 10px hsl(43 80% 46%));
+  }
+  .service-card:hover .service-title {
+    color: hsl(43 80% 46%);
+  }
+  .service-icon { transition: transform 0.35s ease, filter 0.35s ease; }
+  .service-title { transition: color 0.35s ease; }
+}
